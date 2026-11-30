@@ -1,4 +1,4 @@
-emmet
+mmet
 
 browser has javascript engine init , so it has all the super powers of js.
 Q. what is cdn?
@@ -111,7 +111,12 @@ useEffect ->
 1.it takes two arguments 
 - callback functiom
 - dependency array
-
+-useEffect gets called whenever the component renders
+-if no dependency array  => useEffect is called on every render
+- if dependency arr is empty = [] => useeffect is called on intial render (just once)
+- if dependency arr is [value] => called everytime btnName React is updated
+useState:
+- don't put state variable inside if-else condition , for loop and inside function body.
 - whenever the state variable changes i.e setBtnName('val')  react re-renders the dom. (triggers reconciliation algorith or react fiber) 
 - it will re-render the whole header component
 
@@ -121,3 +126,25 @@ A:whenever the value chages react re-renders the dom and creates a new instance 
 
 - whenever state variables update , react triggers a reconciliation cycle(re-renders the component)
 
+
+
+How to install react router ?
+
+npm install react-router-dom
+
+<outlet /> -> it will be replaced by the component
+
+we should not anchor <a> tag , because it re-renders the entire page
+
+There are two types of routing
+1.client side routing
+2.server side routing
+
+functional based component : Its a normal js function which returns a peice of jsx
+class based component : Its a normal js class which has render method and it returns a piece of jsx
+
+- loading class based component is equals to creating an instance of a component.
+- once after class is loaded constructor is called then render method gets called
+- Never update state variable directly
+
+- parent constructor - parent render - child construcotr - child render - child componentdidmount - parent componentdidcomut

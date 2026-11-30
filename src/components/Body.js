@@ -1,10 +1,9 @@
 import RestaurantCard from './RestaurantCard'
 import { useState, useEffect } from 'react'
-import {
-  GET_RESTAURANTS_URL,
-  GET_RESTAURANT_MENU_URL
-} from '../utils/constants'
+import RestaurantMenu from './RestaurantMenu'
+import { GET_RESTAURANTS_URL } from '../utils/constants'
 import Shimmer from './shimmer'
+import useOnlineStatus from '../utils/useOnlineStatus.js'
 
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([])
@@ -16,7 +15,7 @@ const Body = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(GET_RESTAURANT_MENU_URL)
+        const response = await fetch(GET_RESTAURANTS_URL)
         if (!response.ok) {
           throw new Error(`Restaurant request failed (${response.status}).`)
         }
@@ -56,6 +55,12 @@ const Body = () => {
     fetchData()
   }, [])
 
+  const onlineStatus = useOnlineStatus();
+  if(onlineStatus===false){
+    return <h1>Looks like you are Offline. 
+      Please check your internet connection.
+    </h1>
+  }
   return isLoading ? (
     <Shimmer />
   ) : (
