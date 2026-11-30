@@ -17,6 +17,7 @@ import RestaturantMenu from './components/RestaurantMenu';
 // dynamic import
 
 const Grocery = lazy(()=> import("./components/Grocery"))
+const About = lazy(()=>import("./components/About"))
 const AppLayout = () => {
   return (
     <div className='app'>
