@@ -1,8 +1,9 @@
-import RestaurantCard from './RestaurantCard'
+import RestaurantCard,{withPromotedLabel} from './RestaurantCard'
 import { useState, useEffect } from 'react'
 import RestaurantMenu from './RestaurantMenu'
 import { GET_RESTAURANTS_URL } from '../utils/constants'
 import Shimmer from './shimmer'
+import {Link} from 'react-router';
 import useOnlineStatus from '../utils/useOnlineStatus.js'
 
 const Body = () => {
@@ -11,6 +12,7 @@ const Body = () => {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [searchText, setSearchText] = useState('')
+  const RestaurantCardPromoted = withPromotedLabel(RestaurantCard);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -51,7 +53,7 @@ const Body = () => {
         setIsLoading(false)
       }
     }
-
+console.log("Body Rendered", listOfRestaurants)
     fetchData()
   }, [])
 
@@ -100,10 +102,17 @@ const Body = () => {
       {error && <p role='alert'>{error}</p>}
       <div className='res-container'>
         {filteredRestaurants.map(restaurant => (
-          <RestaurantCard
-            key={restaurant.id ?? restaurant.name}
-            resData={restaurant}
-          />
+          <Link to={`/restaurants/${restaurant.id}`} key={restaurant.id ?? restaurant.name}>
+            {restaurant.avgRating >= 4.5 ? (
+              <RestaurantCardPromoted
+                resData={restaurant}
+              />
+            ) : (
+              <RestaurantCard
+                resData={restaurant}
+              />
+            )}
+          </Link>
         ))}
       </div>
     </div>

@@ -6,7 +6,10 @@ import { createBrowserRouter, RouterProvider, Outlet } from 'react-router'
 //import About from './components/About'
 import Contact from './components/Contact'
 import Error from './components/Error'
+import Cart from './components/Cart'
 import RestaturantMenu from './components/RestaurantMenu';
+import {Provider} from 'react-redux'
+import appStore from './utils/appStore'
 
 
 //Chunking
@@ -20,10 +23,12 @@ const Grocery = lazy(()=> import("./components/Grocery"))
 const About = lazy(()=>import("./components/About"))
 const AppLayout = () => {
   return (
-    <div className='app'>
-      <Header />
-      <Outlet />
-    </div>
+    <Provider store={appStore}>
+      <div className='app'>
+        <Header />
+        <Outlet />
+      </div>
+    </Provider>
   )
 }
 
@@ -49,9 +54,13 @@ const appRouter = createBrowserRouter([
         element:<Suspense fallback ={<h1>Loading...</h1>}><Grocery /></Suspense> ,
       },
       {
-        path: '/restaurants/:resId/:mn',
+        path: '/restaurants/:resId',
         element: <RestaturantMenu />
       },
+      {
+        path: '/cart',
+        element: <Cart/>
+      }
       
     ],
     errorElement: <Error />

@@ -23,4 +23,18 @@ const RestaurantCard = props => {
   )
 }
 
+// Higher Order Component (HOC) - A function that takes a component as an argument and returns a new component
+
+// input - RestaurantCard => RestrauntCardPromoted
+
+export const withPromotedLabel = (RestaurantCard) =>{
+  return (props) =>{
+return (
+  <div className='relative'>
+    <label className='absolute top-0 right-0 bg-black text-white m-2 p-2 rounded-lg'>Promoted</label>
+    <RestaurantCard {...props} />
+  </div>
+)
+  }
+}
 export default RestaurantCard

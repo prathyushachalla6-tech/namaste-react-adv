@@ -148,3 +148,33 @@ class based component : Its a normal js class which has render method and it ret
 - Never update state variable directly
 
 - parent constructor - parent render - child construcotr - child render - child componentdidmount - parent componentdidcomut
+
+
+Higher order component -> it is a function and takes a component as an input enhances it and returns a component.
+
+
+Two types of layers:
+1.Data Layer
+2.UI Layer
+
+
+# Redux Toolkit
+- Install Redux Toolkit and React Redux with `npm install @reduxjs/toolkit react-redux`
+- Build our store
+- Connect our store to our app
+- Slice (cartSlice)
+- dispatch(action)
+- selector
+
+# Types of testing (developer)
+- Unit Testing 
+- Integration Testing
+- End to End Testing - e2e testing
+
+#Setting up testing in our app
+- install react testing library
+- install jest
+- installed Babel dependencies
+- configure Babel
+- configure parcel config file to disable default babel configuration
+- Jest configuration

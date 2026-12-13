@@ -5,8 +5,8 @@ import { useParams } from 'react-router'
 
 const RestaturantMenu = () => {
   const [resInfo, setResInfo] = useState(null)
-  const {resId,mn} = useParams();
-   console.log('resId',resId,mn)
+  const {resId} = useParams();
+   console.log('resId',resId)
   useEffect(() => {
     const fetchMenu = async () => {
       const response = await fetch(GET_RESTAURANT_MENU_URL)
